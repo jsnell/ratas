@@ -151,8 +151,8 @@ private:
 template<typename CBType>
 class TimerEvent : public TimerEventInterface {
 public:
-    explicit TimerEvent<CBType>(const CBType& callback)
-      : callback_(callback) {
+    explicit TimerEvent(CBType callback)
+      : callback_(std::move(callback)) {
     }
 
     void execute() {
@@ -160,8 +160,8 @@ public:
     }
 
 private:
-    TimerEvent<CBType>(const TimerEvent<CBType>& other) = delete;
-    TimerEvent<CBType>& operator=(const TimerEvent<CBType>& other) = delete;
+    TimerEvent(const TimerEvent& other) = delete;
+    TimerEvent& operator=(const TimerEvent& other) = delete;
     CBType callback_;
 };
 

@@ -144,8 +144,8 @@ public:
     // Something has gone wrong. Forcibly close down both sides.
     void on_request_deadline() {
         fprintf(stderr, "Request did not finish by deadline\n");
-        delete this;
         delete other_;
+        delete this;
     }
 
 private:
